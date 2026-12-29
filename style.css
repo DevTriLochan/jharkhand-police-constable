@@ -216,3 +216,21 @@ footer a:hover{color:var(--gold);text-decoration:underline}
 .news-cut h3{font-family:Georgia,'Noto Serif Devanagari',serif;font-size:1.25rem;line-height:1.4}
 .tag{display:inline-block;background:var(--soft);border:1px solid var(--line);color:var(--navy);font-weight:700;font-size:.82rem;padding:3px 10px;border-radius:99px;margin:2px}
 .restart-wrap{text-align:center;margin:18px 0}
+
+/* === PALETTE: Police royal blue-crimson, sharp === */
+:root{--navy:#0b2a5b;--navy2:#123a7d;--blue:#1d4ed8;--saffron:#b91c1c;--saffron2:#dc2626;--green:#166534;--bg:#edf1f8;--soft:#eef3fb;--line:#c3d0e8;--gold:#facc15;--radius:4px}
+body{font-family:Arial,"Noto Sans Devanagari",sans-serif}
+.site-header{border-bottom:4px solid #b91c1c}
+.brand h1{color:#0b2a5b;text-transform:uppercase;letter-spacing:.02em}
+.emblem{background:radial-gradient(circle at 35% 30%,#1d4ed8,#0b2a5b);border-color:#facc15}
+.main-nav{background:#0b2a5b}
+.nav-links a{letter-spacing:.03em}
+.nav-links a:hover,.nav-links a.active{border-bottom-color:#dc2626;background:rgba(220,38,38,.18)}
+.nav-links a.nav-cta{background:#b91c1c}
+.hero{background:radial-gradient(700px 320px at 85% -60px,rgba(250,204,21,.3),transparent 60%),radial-gradient(600px 300px at 0% 110%,rgba(185,28,28,.45),transparent 60%),linear-gradient(120deg,#061a3a,#0b2a5b 55%,#123a7d)}
+.notice-card .nc-head{background:#b91c1c}
+.card,.quick a,.table-box,.notice-card{border-radius:4px}
+.btn{border-radius:4px;text-transform:uppercase;letter-spacing:.03em}
+th{background:#0b2a5b}
+.stats{background:#0b2a5b}
+footer{background:#061a3a}
