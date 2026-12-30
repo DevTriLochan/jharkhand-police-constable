@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jharkhand Police Constable Test Series Free – 100 Full Mock + Subject-wise 100 Series | झारखंड पुलिस कांस्टेबल</title>
 <meta name="description" content="झारखंड पुलिस कांस्टेबल फ्री टेस्ट सीरीज़: 100 Full Mock Series और हर विषय की 100-100 सीरीज़, असली परीक्षा पैटर्न के अनुसार प्रश्न, सभी unlocked, तुरंत रिज़ल्ट व व्याख्या। कुल 600 टेस्ट सीरीज़ बिल्कुल फ्री।">
-<meta name="keywords" content="jharkhand police constable test series, jharkhand police constable mock test free, 100 test series, jharkhand police constable test series, jharkhand police constable mock test free, 100 test series, jharkhand police constable test series, jharkhand police constable mock test free, 100 test series, jharkhand police constable test series, jharkhand police constable mock test free, 100 test series, jharkhand police constable vacancy kab aayegi, jharkhand police bharti 2027, police constable syllabus hindi pdf, police mock test free hindi, झारखंड पुलिस कांस्टेबल भर्ती, 10 km running practice, home guard quota">
+<meta name="keywords" content="jharkhand police constable test series, jharkhand police constable mock test free, 100 test series, jharkhand police constable test series, jharkhand police constable mock test free, 100 test series, jharkhand police constable test series, jharkhand police constable mock test free, 100 test series, jharkhand police constable test series, jharkhand police constable mock test free, 100 test series, jharkhand police constable test series, jharkhand police constable mock test free, 100 test series, jharkhand police constable vacancy kab aayegi, jharkhand police bharti 2027, police constable syllabus hindi pdf, police mock test free hindi, झारखंड पुलिस कांस्टेबल भर्ती, 10 km running practice, home guard quota">
 <link rel="canonical" href="https://jharkhandpolice.devtrilochan.in/test-series.html">
 <meta property="og:title" content="Jharkhand Police Mock Test Free Hindi – 25 प्रश्न हिंदी GK गणित झारखंड GK | पुलिस कांस्टेबल टेस्ट सीरीज़">
 <meta property="og:description" content="झारखंड पुलिस कांस्टेबल फ्री मॉक टेस्ट हिंदी में: 25 प्रश्न (हिंदी व्याकरण 7 + GK 6 + गणित 6 + झारखंड GK 6), प्रगति बार, टाइमर, तुरंत रिज़ल्ट और हर प्रश्न की व्याख्या — बिल्कुल फ्री, बिना रजिस्ट्रेशन।">
@@ -30,7 +30,7 @@
 <div class="tricolour"></div>
 <header class="site-header"><div class="wrap header-in">
 <div class="emblem" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#ffd54f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M12 8l1.2 2.4 2.8.4-2 2 .5 2.7L12 14.2l-2.5 1.3L10 12.8l-2-2 2.8-.4z"/></svg></div>
-<div class="brand"><h1>झारखंड पुलिस कांस्टेबल भर्ती</h1><p>JHARKHAND POLICE CONSTABLE &middot; संयुक्त भर्ती &middot; फ्री तैयारी पोर्टल</p></div>
+<div class="brand"><h1><a href="index.html" style="color:inherit;text-decoration:none">झारखंड पुलिस कांस्टेबल भर्ती</a></h1><p>JHARKHAND POLICE CONSTABLE &middot; संयुक्त भर्ती &middot; फ्री तैयारी पोर्टल</p></div>
 <div class="header-cta"><div class="helpline">सहायता / जानकारी हेतु WhatsApp<br><strong>+91 74886 22884</strong></div></div>
 </div></header>
 <nav class="main-nav"><div class="wrap">
@@ -80,18 +80,22 @@ var SITESEED=303;
 var SUBJQ={"hindi": 50, "jharkhand-gk": 25, "general-gk": 25, "maths": 25, "reasoning": 25};
 var FULLCOMP=[["hindi", 50], ["jharkhand-gk", 13], ["general-gk", 12], ["maths", 25]];
 var FULLTOTAL=FULLCOMP.reduce(function(a,c){return a+c[1];},0);
+var COLORS=["#b45309","#047857","#1d4ed8","#be123c","#6d28d9","#0f766e","#c2410c","#a21caf","#0369a1"];
+function subjColor(s){return s==="full"?"#0a2a5e":COLORS[ORDER.indexOf(s)%COLORS.length];}
 var curSubj="full",curSeries=0,qs=[],idx=0,ans=[],t0=0,timer=null;
 function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 function doneMap(){try{return JSON.parse(localStorage.getItem("test-series-done")||"{}");}catch(e){return {};}}
 function subjName(s){return s==="full"?"Full Mock":BANKS[s].name;}
 function pickSubject(s){curSubj=s;
-["full"].concat(ORDER).forEach(function(k){document.getElementById("tab-"+k).className=k===s?"on":"";});
+["full"].concat(ORDER).forEach(function(k){var b=document.getElementById("tab-"+k);b.className=k===s?"on":"";
+b.style.borderColor=subjColor(k);b.style.color=k===s?"#fff":subjColor(k);
+b.style.background=k===s?subjColor(k):"#fff";});
 renderGrid();document.getElementById("quiz").innerHTML="";}
 function renderGrid(){var done=doneMap();
-var html='<h3 style="color:var(--navy,#0a2a5e)">'+subjName(curSubj)+' — 100 Series (सभी unlocked)</h3><div class="series-grid">';
+var html='<h3 style="color:#fff;background:'+subjColor(curSubj)+';padding:12px 16px;border-radius:10px">'+subjName(curSubj)+' — 100 Series (सभी unlocked)</h3><div class="series-grid">';
 for(var i=1;i<=100;i++){var sc=done[curSubj+"-"+i];
 var tot=curSubj==="full"?FULLTOTAL:SUBJQ[curSubj];
-html+='<button class="'+(sc!==undefined?"done":"")+'" onclick="startSeries('+i+')">Series '+i+'<small>'+(sc!==undefined?"✅ "+sc+"/"+tot:tot+" प्रश्न")+"</small></button>";}
+html+='<button class="'+(sc!==undefined?"done":"")+'" style="border-color:'+subjColor(curSubj)+';color:'+(sc!==undefined?"#1b7a43":subjColor(curSubj))+'" onclick="startSeries('+i+')">Series '+i+'<small>'+(sc!==undefined?"✅ "+sc+"/"+tot:tot+" प्रश्न")+"</small></button>";}
 document.getElementById("series").innerHTML=html+"</div>";}
 function shuffle(arr,r){for(var i=arr.length-1;i>0;i--){var j=Math.floor(r()*(i+1)),t=arr[i];arr[i]=arr[j];arr[j]=t;}return arr;}
 function buildSeries(s,n){var r=rng(SITESEED+(s==="full"?999:ORDER.indexOf(s))*100003+n*9176);var picked=[];
