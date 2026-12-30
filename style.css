@@ -234,3 +234,10 @@ body{font-family:Arial,"Noto Sans Devanagari",sans-serif}
 th{background:#0b2a5b}
 .stats{background:#0b2a5b}
 footer{background:#061a3a}
+
+/* Latest news marquee: left to right, click opens news page */
+.ticker .t-marquee{flex:1;overflow:hidden;text-decoration:none;display:block}
+.ticker .t-marquee span{display:inline-block;white-space:nowrap;padding-left:100%;animation:tmove 18s linear infinite}
+.ticker .t-marquee:hover span{animation-play-state:paused}
+@keyframes tmove{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+@media(max-width:640px){.ticker .t-marquee span{animation-duration:13s}}
