@@ -161,7 +161,7 @@ function setTabs(l){ORDER.forEach(function(k){var b=document.getElementById('tab
 function modeLabel(){return mode==='mixed'?'🎲 Mixed Test':'📚 '+CH[chapter].name;}
 function doneKey(n){return mode==='mixed'?curLang+'-'+n:curLang+'-ch'+chapter+'-'+n;}
 function optionsView(){
-  var p=pools(curLang),html='<p style="margin:0 0 14px"><a href="#/bhasha" class="btn outline-dark">← भाषा बदलें</a></p>'
+  var p=pools(curLang),html='<p style="margin:0 0 14px"><a href="#/bhasha" class="btn outline-dark">← पीछे</a></p>'
   +'<h3 style="color:var(--navy,#0a2a5e)">'+LANG[curLang]+' — टेस्ट चुनें</h3>'
   +'<button class="opt-card" onclick="mtMixed()"><b>🎲 Mixed Test</b><small>सभी chapter के मिले-जुले प्रश्न · 100 Series · हर Series 25 प्रश्न · सभी unlocked</small></button>'
   +'<h3 style="color:var(--navy,#0a2a5e);margin-top:22px">📚 Chapter-wise Test (सिलेबस अनुसार)</h3><div class="ch-grid">';
@@ -173,7 +173,7 @@ function optionsView(){
 }
 function seriesView(){
   var done=doneMap();
-  var html='<p style="margin:0 0 14px"><a href="#/lang/'+curLang+'" class="btn outline-dark">← Mixed / Chapter चुनें</a> <a href="#/bhasha" class="btn outline-dark">← भाषा बदलें</a></p>'
+  var html='<p style="margin:0 0 14px"><a href="#/lang/'+curLang+'" class="btn outline-dark">← पीछे</a></p>'
   +'<h3 style="color:var(--navy,#0a2a5e)">'+LANG[curLang]+' · '+modeLabel()+' — 100 Series (सभी unlocked)</h3><div class="series-grid">';
   var qcount=mode==='mixed'?25:Math.min(25,pools(curLang)[chapter].length);
   for(var i=1;i<=100;i++){var sc=done[doneKey(i)];
@@ -208,7 +208,7 @@ window.render=function(){
 };
 window.startSeries=function(n){
   curSeries=n;started=true;qs=buildPool(n);idx=0;ans=new Array(qs.length).fill(-1);t0=Date.now();
-  back.innerHTML='<a href="#/series/'+curLang+'/'+(mode==='mixed'?'mixed':'ch/'+chapter)+'" class="btn outline-dark">← Series सूची</a> <a href="#/lang/'+curLang+'" class="btn outline-dark">← Mixed / Chapter</a> <a href="#/bhasha" class="btn outline-dark">← भाषा बदलें</a>';
+  back.innerHTML='<a href="#/series/'+curLang+'/'+(mode==='mixed'?'mixed':'ch/'+chapter)+'" class="btn outline-dark">← पीछे</a>';
   render();
   go('#/test/'+curLang+'/'+(mode==='mixed'?'mixed':'ch'+chapter)+'/'+n);show('test');
 };
