@@ -167,7 +167,7 @@ function optionsView(){
   +'<h3 style="color:var(--navy,#0a2a5e);margin-top:22px">📚 Chapter-wise Test (सिलेबस अनुसार)</h3><div class="ch-grid">';
   CH.forEach(function(c,i){
     if(p[i].length<5)return;
-    html+='<button class="ch-card" onclick="mtChapter('+i+')"><b>'+c.name+'</b><small>'+p[i].length+' प्रश्न बैंक · 100 Series · हर Series 25 प्रश्न</small></button>';
+    html+='<button class="ch-card" onclick="mtChapter('+i+')"><b>'+c.name+'</b><small>'+p[i].length+' प्रश्न बैंक · 100 Series · हर Series '+Math.min(25,p[i].length)+' प्रश्न</small></button>';
   });
   series.innerHTML=html+'</div>';
 }
