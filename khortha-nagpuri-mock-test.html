@@ -74,7 +74,7 @@ render();document.getElementById("quiz").scrollIntoView({behavior:"smooth"});}
 function fmt(s){return Math.floor(s/60)+":"+("0"+s%60).slice(-2);}
 function render(){var qs=BANKS[cur],q=qs[idx];
 var opts=q.o.map(function(o,i){return '<button class="opt'+(ans[idx]===i?" sel":"")+'" onclick="pick('+i+')">'+String.fromCharCode(65+i)+". "+o+"</button>";}).join("");
-document.getElementById("quiz").innerHTML='<div class="qbox"><div class="qmeta"><span>'+LANG[cur]+" · प्रश्न "+(idx+1)+" / "+qs.length+'</span><span id="tm">⏱ 0:00</span></div>'
+document.getElementById("quiz").innerHTML='<div class="qbox"><div class="qmeta"><span>'+LANG[cur]+" · प्रश्न "+(idx+1)+" / "+qs.length+'</span><span id="tm">⏱ '+fmt(Math.floor((Date.now()-t0)/1000))+'</span></div>'
 +'<div class="pbar"><i style="width:'+Math.round(idx/qs.length*100)+'%"></i></div><h3>'+q.q+"</h3>"+opts
 +'<div class="qnav"><button class="btn outline-dark" '+(idx===0?"disabled":"")+' onclick="idx--;render()">← पिछला</button>'
 +(idx<qs.length-1?'<button class="btn navy" onclick="idx++;render()">अगला →</button>':'<button class="btn saffron" onclick="finish()">रिज़ल्ट देखें ✓</button>')
@@ -258,7 +258,7 @@ window.render=function(){
     var cls=marked[i]?(ans[i]>=0?'marked-ans':'marked'):(ans[i]>=0?'ans':(visited[i]?'notans':''));
     pal+='<button class="'+cls+(i===idx?' cur':'')+'" onclick="cbtGo('+i+')">'+(i+1)+'</button>';
   }
-  quizEl().innerHTML='<div class="cbt"><div class="cbt-top"><span>🖥️ '+label()+'</span><span><button class="pal-btn" onclick="cbtPalette()">☰ Palette</button> <span id="tm">⏱ 0:00</span> <button class="exit-btn" onclick="cbtExit()">✕ Exit</button></span></div>'
+  quizEl().innerHTML='<div class="cbt"><div class="cbt-top"><span>🖥️ '+label()+'</span><span><button class="pal-btn" onclick="cbtPalette()">☰ Palette</button> <span id="tm">⏱ '+fmt(Math.floor((Date.now()-t0)/1000))+'</span> <button class="exit-btn" onclick="cbtExit()">✕ Exit</button></span></div>'
   +'<div class="cbt-main"><div class="cbt-q"><div class="cbt-qno">प्रश्न '+(idx+1)+' / '+total+'</div><h3>'+q.q+'</h3>'+opts
   +'<div class="cbt-actions"><button '+(idx===0?'disabled':'')+' onclick="cbtGo('+(idx-1)+')">← पिछला</button>'
   +'<button class="mark" onclick="cbtMark()">🔖 Mark for Review</button>'
