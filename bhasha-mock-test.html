@@ -114,6 +114,7 @@ function show(v){curView=v;
   if(series)series.style.display=v==='series'?'':'none';
   quiz.style.display=v==='test'?'':'none';
   back.style.display=v==='test'?'':'none';
+  var sl=back.querySelector('a[href^="#/series"]');if(sl&&window.curLang)sl.href='#/series/'+window.curLang;
   faq.forEach(function(e){e.style.display=v==='faq'?'':'none';});
   [].forEach.call(bar.children,function(b){b.className=b.getAttribute('data-r')===v?'on':'';});
   window.scrollTo(0,0);
