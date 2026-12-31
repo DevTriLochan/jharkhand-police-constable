@@ -161,8 +161,10 @@ route();
 <!-- cbt-ui -->
 <style>
 .cbt{border:2px solid var(--navy,#0a2a5e);border-radius:14px;overflow:hidden;background:#fff}
-.cbt-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--navy,#0a2a5e);color:#fff;padding:12px 16px;font-weight:800}
+.cbt-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--navy,#0a2a5e);color:#fff;padding:12px 16px;font-weight:800}
 .cbt-top #tm{background:#fff;color:var(--navy,#0a2a5e);padding:2px 12px;border-radius:20px}
+.cbt-top .pal-btn,.cbt-top .exit-btn{background:#fff;color:var(--navy,#0a2a5e);border:0;padding:7px 14px;border-radius:20px;font-weight:800;cursor:pointer}
+.cbt-top .pal-btn{display:none}
 .cbt-main{display:grid;grid-template-columns:1fr 250px;min-height:340px}
 .cbt-q{padding:18px}
 .cbt-qno{font-weight:800;color:var(--navy,#0a2a5e);border-bottom:1px solid var(--line,#d7e0ec);padding-bottom:8px;margin-bottom:12px}
@@ -187,14 +189,64 @@ route();
 .pal-legend{font-size:.82rem;margin-top:14px;line-height:1.9;color:#33475e}
 .pal-legend i{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:6px;vertical-align:-2px}
 .cbt-submit{width:100%;margin-top:14px;padding:13px;border:0;border-radius:9px;background:var(--saffron,#f59e0b);color:#fff;font-weight:800;font-size:1rem;cursor:pointer}
-@media(max-width:760px){.cbt-main{grid-template-columns:1fr}.cbt-pal{border-left:0;border-top:1px solid var(--line,#d7e0ec)}.cbt-actions .save{margin-left:0}}
+#quiz:fullscreen{background:#fff;overflow:auto}
+#quiz:fullscreen .cbt{border:0;border-radius:0;min-height:100%}
+#quiz.cbt-fixed{position:fixed;inset:0;z-index:9998;background:#fff;overflow:auto}
+#quiz.cbt-fixed .cbt{border:0;border-radius:0;min-height:100%}
+.cbt-pause{position:fixed;inset:0;z-index:10000;background:rgba(6,20,45,.88);display:flex;align-items:center;justify-content:center;padding:20px}
+.cbt-pause .card{background:#fff;border-radius:16px;padding:28px 24px;text-align:center;max-width:360px;width:100%}
+.cbt-pause h3{margin:0 0 8px;color:var(--navy,#0a2a5e);font-size:1.4rem}
+.cbt-pause button{display:block;width:100%;padding:14px;margin-top:12px;border-radius:10px;border:2px solid var(--navy,#0a2a5e);background:#fff;color:var(--navy,#0a2a5e);font-weight:800;font-size:1rem;cursor:pointer}
+.cbt-pause .resume{background:#1b7a43;border-color:#1b7a43;color:#fff}
+@media(max-width:760px){
+.cbt-main{grid-template-columns:1fr}
+.cbt-top .pal-btn{display:inline-block}
+.cbt-pal{position:fixed;top:0;right:0;bottom:0;width:min(300px,86vw);z-index:9999;overflow:auto;transform:translateX(105%);transition:transform .25s;box-shadow:-6px 0 24px rgba(0,0,0,.25)}
+.cbt-pal.open{transform:translateX(0)}
+.cbt-actions .save{margin-left:0}
+}
 </style>
 <script>
 (function(){
-var marked=[],visited=[];
+var marked=[],visited=[],active=false,paused=false,leaving=false,pauseStart=0;
 function getQs(){return (window.qs&&qs.length)?qs:BANKS[cur];}
 function label(){return window.mtLabel?mtLabel():(LANG[cur]+' Mock Test');}
+function quizEl(){return document.getElementById('quiz');}
 window.cbtReset=function(){marked=[];visited=[];};
+function enterFS(){
+  var el=quizEl();
+  if(el.requestFullscreen){var p=el.requestFullscreen();if(p&&p.catch)p.catch(function(){el.classList.add('cbt-fixed');});}
+  else el.classList.add('cbt-fixed');
+}
+function exitFS(){
+  quizEl().classList.remove('cbt-fixed');
+  if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen();
+}
+function pauseTest(){
+  if(!active||paused)return;paused=true;pauseStart=Date.now();clearInterval(timer);
+  var d=document.createElement('div');d.className='cbt-pause';d.id='cbtPause';
+  d.innerHTML='<div class="card"><h3>⏸️ Test Pause Hai</h3><p>Timer ruk gaya hai. Jab taiyaar ho, Resume dabao — test wahi se full screen me chalega jahan chhoda tha.</p>'
+  +'<button class="resume" onclick="cbtResume()">▶️ Resume — Full Screen</button>'
+  +'<button onclick="cbtLeave()">Test Chhodo</button></div>';
+  document.body.appendChild(d);
+}
+window.cbtResume=function(){
+  var d=document.getElementById('cbtPause');if(d)d.remove();
+  if(paused){t0+=Date.now()-pauseStart;paused=false;}
+  quizEl().style.display='';enterFS();render();
+};
+window.cbtLeave=function(){
+  leaving=true;active=false;paused=false;
+  var d=document.getElementById('cbtPause');if(d)d.remove();
+  exitFS();clearInterval(timer);
+  if(window.mtBackSeries)mtBackSeries();else location.hash='#/bhasha';
+};
+document.addEventListener('fullscreenchange',function(){
+  if(!document.fullscreenElement&&active&&!leaving&&!paused)pauseTest();
+});
+window.addEventListener('hashchange',function(){
+  if(active&&location.hash.indexOf('#/test/')!==0){exitFS();if(!leaving)pauseTest();}
+});
 window.render=function(){
   var Q=getQs(),q=Q[idx],total=Q.length;
   if(marked.length!==total){marked=new Array(total).fill(false);visited=new Array(total).fill(false);}
@@ -206,29 +258,34 @@ window.render=function(){
     var cls=marked[i]?(ans[i]>=0?'marked-ans':'marked'):(ans[i]>=0?'ans':(visited[i]?'notans':''));
     pal+='<button class="'+cls+(i===idx?' cur':'')+'" onclick="cbtGo('+i+')">'+(i+1)+'</button>';
   }
-  document.getElementById('quiz').innerHTML='<div class="cbt"><div class="cbt-top"><span>🖥️ '+label()+'</span><span id="tm">⏱ 0:00</span></div>'
+  quizEl().innerHTML='<div class="cbt"><div class="cbt-top"><span>🖥️ '+label()+'</span><span><button class="pal-btn" onclick="cbtPalette()">☰ Palette</button> <span id="tm">⏱ 0:00</span> <button class="exit-btn" onclick="cbtExit()">✕ Exit</button></span></div>'
   +'<div class="cbt-main"><div class="cbt-q"><div class="cbt-qno">प्रश्न '+(idx+1)+' / '+total+'</div><h3>'+q.q+'</h3>'+opts
   +'<div class="cbt-actions"><button '+(idx===0?'disabled':'')+' onclick="cbtGo('+(idx-1)+')">← पिछला</button>'
   +'<button class="mark" onclick="cbtMark()">🔖 Mark for Review</button>'
   +'<button onclick="cbtClear()">Clear Response</button>'
   +(idx<total-1?'<button class="save" onclick="cbtNext()">Save &amp; Next →</button>':'<button class="save" onclick="cbtSubmit()">Submit ✓</button>')
   +'</div></div>'
-  +'<aside class="cbt-pal"><h4>Question Palette</h4><div class="pal-grid">'+pal+'</div>'
+  +'<aside class="cbt-pal" id="cbtPal"><h4>Question Palette</h4><div class="pal-grid">'+pal+'</div>'
   +'<div class="pal-legend"><i style="background:#1b7a43"></i>उत्तर दिया<br><i style="background:#d32f2f"></i>उत्तर नहीं दिया<br><i style="background:#7b1fa2"></i>Mark for Review<br><i style="background:#e8ecf2;border:1px solid #b9c4d4"></i>अभी नहीं देखा</div>'
   +'<p><strong>उत्तर दिए: '+answered+' / '+total+'</strong></p>'
   +'<button class="cbt-submit" onclick="cbtSubmit()">Submit Test ✓</button></aside>'
   +'</div></div>';
-  clearInterval(timer);timer=setInterval(function(){var e=document.getElementById('tm');if(e)e.textContent='⏱ '+fmt(Math.floor((Date.now()-t0)/1000));},1000);
+  clearInterval(timer);
+  if(!paused)timer=setInterval(function(){var e=document.getElementById('tm');if(e)e.textContent='⏱ '+fmt(Math.floor((Date.now()-t0)/1000));},1000);
 };
+window.cbtPalette=function(){var p=document.getElementById('cbtPal');if(p)p.classList.toggle('open');};
+window.cbtExit=function(){exitFS();pauseTest();};
 window.pick=function(i){ans[idx]=i;render();};
 window.cbtGo=function(i){if(i>=0&&i<getQs().length){idx=i;render();}};
 window.cbtMark=function(){marked[idx]=!marked[idx];if(idx<getQs().length-1)idx++;render();};
 window.cbtClear=function(){ans[idx]=-1;render();};
 window.cbtNext=function(){if(idx<getQs().length-1){idx++;render();}else cbtSubmit();};
 window.cbtSubmit=function(){var left=ans.filter(function(a){return a<0;}).length;
-  if(left&&!confirm(left+' प्रश्न बिना उत्तर के हैं। फिर भी Submit करें?'))return;finish();};
-if(window.startSeries){var oS=window.startSeries;window.startSeries=function(n){cbtReset();oS(n);};}
-if(window.startTest){var oT=window.startTest;window.startTest=function(l){cbtReset();oT(l);};}
+  if(left&&!confirm(left+' प्रश्न बिना उत्तर के हैं। फिर भी Submit करें?'))return;
+  active=false;leaving=true;exitFS();finish();};
+function begin(){active=true;leaving=false;paused=false;enterFS();}
+if(window.startSeries){var oS=window.startSeries;window.startSeries=function(n){cbtReset();oS(n);begin();};}
+if(window.startTest){var oT=window.startTest;window.startTest=function(l){cbtReset();oT(l);begin();};}
 })();
 </script>
 </body>
