@@ -48,7 +48,6 @@
 <nav class="main-nav"><div class="wrap"><button class="nav-toggle" aria-label="मेनू खोलें" aria-expanded="false">☰</button><ul class="nav-links"><li><a href="index.html">मुख्य पृष्ठ</a></li><li><a href="vacancy.html">वैकेंसी</a></li><li><a href="syllabus.html">सिलेबस</a></li><li><a href="exam-date.html">परीक्षा तिथि</a></li><li><a href="test-series.html">फ्री मॉक टेस्ट</a></li><li><a href="khortha-nagpuri-mock-test.html">खोरठा/नागपुरी टेस्ट</a></li><li><a href="bhasha-mock-test.html">सभी भाषा (15)</a></li><li><a href="more-test.html" class="active">More Test</a></li><li><a href="news.html">JCCE Update</a></li></ul></div></nav>
 <section class="block"><div class="wrap">
 <h2 class="sec-title">More Test — 100 टेस्ट सीरीज़ हर भाषा</h2>
-<p class="sec-sub">सभी 15 भाषा की <strong>100-100 टेस्ट सीरीज़</strong>, हर सीरीज़ में <strong>25 प्रश्न</strong> — कुल 1,500 सीरीज़, बिल्कुल फ्री और <strong>सभी unlocked</strong>, जिस क्रम में चाहो करो। जो सीरीज़ हो जाएगी वह <strong>हरी ✅</strong> हो जाएगी, स्कोर के साथ याद रहेगी। हर सीरीज़ में प्रश्न अलग combination और क्रम में आते हैं, ताकि revision मज़बूत हो।</p>
 <div class="lang-grid"><button id="tab-hindi" onclick="pickLang('hindi')">हिंदी</button><button id="tab-english" onclick="pickLang('english')">अंग्रेज़ी (English)</button><button id="tab-urdu" onclick="pickLang('urdu')">उर्दू</button><button id="tab-santhali" onclick="pickLang('santhali')">संथाली</button><button id="tab-bangla" onclick="pickLang('bangla')">बांग्ला</button><button id="tab-mundari" onclick="pickLang('mundari')">मुंडारी</button><button id="tab-ho" onclick="pickLang('ho')">हो</button><button id="tab-kharia" onclick="pickLang('kharia')">खड़िया</button><button id="tab-kurukh" onclick="pickLang('kurukh')">कुड़ुख</button><button id="tab-kurmali" onclick="pickLang('kurmali')">कुरमाली</button><button id="tab-khortha" onclick="pickLang('khortha')">खोरठा</button><button id="tab-nagpuri" onclick="pickLang('nagpuri')">नागपुरी</button><button id="tab-panchpargania" onclick="pickLang('panchpargania')">पंचपरगनिया</button><button id="tab-odia" onclick="pickLang('odia')">ओड़िया</button><button id="tab-sanskrit" onclick="pickLang('sanskrit')">संस्कृत</button></div>
 <div id="series"></div>
 <div id="quiz"></div>
@@ -108,66 +107,135 @@ pickLang("khortha");
 </script>
 <script src="script.js"></script>
 
-<!-- lang-router -->
+<!-- more-test-flow -->
 <style>
-.route-bar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
-.route-bar button{flex:1;min-width:110px;padding:12px 8px;border:2px solid var(--navy,#0a2a5e);background:#fff;color:var(--navy,#0a2a5e);border-radius:12px;font-weight:700;font-size:1rem;cursor:pointer}
-.route-bar button.on{background:var(--navy,#0a2a5e);color:#fff}
+.opt-card{display:block;width:100%;text-align:left;padding:18px;border:2px solid var(--navy,#0a2a5e);background:#fff;border-radius:14px;cursor:pointer;margin:0 0 14px}
+.opt-card b{font-size:1.15rem;color:var(--navy,#0a2a5e)}
+.opt-card small{display:block;color:var(--muted,#5b6b82);margin-top:4px}
+.ch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:12px 0}
+.ch-card{text-align:left;padding:16px;border:2px solid var(--line,#d7e0ec);background:#fff;border-radius:14px;cursor:pointer}
+.ch-card b{color:var(--navy,#0a2a5e)}
+.ch-card small{display:block;color:var(--muted,#5b6b82);margin-top:4px}
 </style>
 <script>
 (function(){
 var wrap=document.querySelector('section.block .wrap');if(!wrap)return;
 var quiz=document.getElementById('quiz'),series=document.getElementById('series');
-if(!quiz)return;
-var sel=[],faq=[],seen=false;
+if(!quiz||!series)return;
+var sel=[],seen=false;
 [].slice.call(wrap.children).forEach(function(el){
   if(el===quiz||el===series){seen=true;return;}
-  if(!seen)sel.push(el);else faq.push(el);
+  if(!seen)sel.push(el);
 });
-var bar=document.createElement('div');bar.className='route-bar';
-bar.innerHTML='<button data-r="bhasha">🗣️ भाषा चुनें</button>'+(series?'<button data-r="series">📚 Series चुनें</button>':'')+'<button data-r="test">📝 टेस्ट</button>'+(faq.length?'<button data-r="faq">❓ सवाल-जवाब</button>':'');
-wrap.insertBefore(bar,wrap.firstChild);
 var back=document.createElement('p');back.style.margin='0 0 14px';
-back.innerHTML='<a href="#/bhasha" class="btn outline-dark">← भाषा बदलें</a>'+(series?' <a href="#/series" class="btn outline-dark">← Series सूची</a>':'');
 quiz.parentNode.insertBefore(back,quiz);
-var curView='bhasha',started=false,suppress=false;
-function show(v){curView=v;
+var CH=[
+ {name:'📖 व्याकरण',keys:'संधि समास कारक सर्वनाम क्रिया काल वचन लिंग उपसर्ग प्रत्यय मुहावरा लोकोक्ति पर्यायवाची विलोम तत्सम तद्भव वर्ण ध्वनि विशेषण संज्ञा अव्यय वाक्य वर्तनी एकवचन बहुवचन पुल्लिंग स्त्रीलिंग tense article preposition verb noun pronoun adjective adverb voice narration synonym antonym spelling plural sentence grammar fill blank correct form reported speech active passive comparative superlative'.split(' ')},
+ {name:'🎭 लोक संस्कृति — गीत, नृत्य, त्योहार',keys:'लोकगीत लोक गीत गीत नृत्य त्योहार पर्व मेला लोककथा झूमर करम टुसू सोहराय छठ पूजा लोकपरंपरा लोक परंपरा गीत परंपरा वाद्य ढोल मांदर नगाड़ा'.split(' ')},
+ {name:'✍️ साहित्य व लेखक-कवि',keys:'रचना उपन्यास कवि लेखक साहित्यकार काव्य नाटक कहानी पुस्तक ग्रंथ साहित्य कविता ग़ज़ल शायरी दोहा छंद रस अलंकार महाकाव्य खंडकाव्य poet author novel poem writer book literature'.split(' ')},
+ {name:'🏛️ इतिहास व समाज',keys:'आंदोलन विद्रोह जन्म मृत्यु राजा शासन युद्ध अंग्रेज़ स्वतंत्रता समाज जनजाति समुदाय गाँव जिला क्षेत्र राजधानी'.split(' ')},
+ {name:'🗣️ भाषा परिचय व शब्द-अर्थ',keys:[]}
+];
+var mode='mixed',chapter=-1,started=false,suppress=false,poolCache={};
+function chapterOf(q){
+  var s=(q.q+' '+(q.e||'')).toLowerCase(),best=4,bestn=0;
+  CH.forEach(function(c,i){var n=0;c.keys.forEach(function(k){if(s.indexOf(k.toLowerCase())>=0)n++;});
+    if(n>bestn){bestn=n;best=i;}});
+  return best;
+}
+function pools(lang){
+  if(poolCache[lang])return poolCache[lang];
+  var p=CH.map(function(){return [];});
+  BANKS[lang].forEach(function(q,i){p[chapterOf(q)].push(i);});
+  poolCache[lang]=p;return p;
+}
+function show(v){
   sel.forEach(function(e){e.style.display=v==='bhasha'?'':'none';});
-  if(series)series.style.display=v==='series'?'':'none';
+  series.style.display=(v==='options'||v==='series')?'':'none';
   quiz.style.display=v==='test'?'':'none';
   back.style.display=v==='test'?'':'none';
-  var sl=back.querySelector('a[href^="#/series"]');if(sl&&window.curLang)sl.href='#/series/'+window.curLang;
-  faq.forEach(function(e){e.style.display=v==='faq'?'':'none';});
-  [].forEach.call(bar.children,function(b){b.className=b.getAttribute('data-r')===v?'on':'';});
   window.scrollTo(0,0);
 }
-function go(hash){if(location.hash===hash){route();}else{suppress=true;location.hash=hash;}}
-bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
-  var r=b.getAttribute('data-r');
-  if(r==='test'&&!started){alert('पहले भाषा चुनकर टेस्ट शुरू करें');return;}
-  if(r==='series'&&series&&!series.innerHTML){alert('पहले भाषा चुनें');go('#/bhasha');return;}
-  go('#/'+r);show(r);
-});
-var oStart=window.startTest,oPick=window.pickLang,oSeries=window.startSeries,oKeep=window.pickLangKeep;
-if(oStart)window.startTest=function(l){started=true;oStart(l);go('#/test/'+l);show('test');};
-if(oPick)window.pickLang=function(l){oPick(l);go('#/series/'+l);show('series');};
-if(oSeries)window.startSeries=function(n){started=true;oSeries(n);go('#/test/'+window.curLang+'/'+n);show('test');};
-if(oKeep)window.pickLangKeep=function(){oKeep();go('#/series/'+window.curLang);show('series');};
+function go(hash){if(location.hash!==hash){suppress=true;location.hash=hash;}}
+function setTabs(l){ORDER.forEach(function(k){var b=document.getElementById('tab-'+k);if(b)b.className=k===l?'on':'';});}
+function modeLabel(){return mode==='mixed'?'🎲 Mixed Test':'📚 '+CH[chapter].name;}
+function doneKey(n){return mode==='mixed'?curLang+'-'+n:curLang+'-ch'+chapter+'-'+n;}
+function optionsView(){
+  var p=pools(curLang),html='<p style="margin:0 0 14px"><a href="#/bhasha" class="btn outline-dark">← भाषा बदलें</a></p>'
+  +'<h3 style="color:var(--navy,#0a2a5e)">'+LANG[curLang]+' — टेस्ट चुनें</h3>'
+  +'<button class="opt-card" onclick="mtMixed()"><b>🎲 Mixed Test</b><small>सभी chapter के मिले-जुले प्रश्न · 100 Series · हर Series 25 प्रश्न · सभी unlocked</small></button>'
+  +'<h3 style="color:var(--navy,#0a2a5e);margin-top:22px">📚 Chapter-wise Test (सिलेबस अनुसार)</h3><div class="ch-grid">';
+  CH.forEach(function(c,i){
+    if(p[i].length<5)return;
+    html+='<button class="ch-card" onclick="mtChapter('+i+')"><b>'+c.name+'</b><small>'+p[i].length+' प्रश्न बैंक · 100 Series · हर Series 25 प्रश्न</small></button>';
+  });
+  series.innerHTML=html+'</div>';
+}
+function seriesView(){
+  var done=doneMap();
+  var html='<p style="margin:0 0 14px"><a href="#/lang/'+curLang+'" class="btn outline-dark">← Mixed / Chapter चुनें</a> <a href="#/bhasha" class="btn outline-dark">← भाषा बदलें</a></p>'
+  +'<h3 style="color:var(--navy,#0a2a5e)">'+LANG[curLang]+' · '+modeLabel()+' — 100 Series (सभी unlocked)</h3><div class="series-grid">';
+  for(var i=1;i<=100;i++){var sc=done[doneKey(i)];
+    html+='<button class="'+(sc!==undefined?'done':'')+'" onclick="startSeries('+i+')">Series '+i+'<small>'+(sc!==undefined?'✅ '+sc+'/25':'25 प्रश्न')+'</small></button>';}
+  series.innerHTML=html+'</div>';
+}
+window.pickLang=function(l){curLang=l;setTabs(l);optionsView();go('#/lang/'+l);show('options');};
+window.mtMixed=function(){mode='mixed';chapter=-1;seriesView();go('#/series/'+curLang+'/mixed');show('series');};
+window.mtChapter=function(i){mode='chapter';chapter=i;seriesView();go('#/series/'+curLang+'/ch/'+i);show('series');};
+window.mtBackSeries=function(){seriesView();go('#/series/'+curLang+'/'+(mode==='mixed'?'mixed':'ch/'+chapter));show('series');};
+function buildPool(n){
+  var pool=mode==='mixed'?BANKS[curLang].map(function(_,i){return i;}):pools(curLang)[chapter].slice();
+  var r=rng(SITESEED+ORDER.indexOf(curLang)*100003+(mode==='mixed'?0:(chapter+1)*7919)+n*9176);
+  var idx=[];
+  while(idx.length<25){
+    var copy=pool.slice();
+    for(var i=copy.length-1;i>0;i--){var j=Math.floor(r()*(i+1)),t=copy[i];copy[i]=copy[j];copy[j]=t;}
+    idx=idx.concat(copy);
+  }
+  return idx.slice(0,25).map(function(qi){var q=BANKS[curLang][qi];
+    var opts=q.o.map(function(o,i){return {o:o,ok:i===q.a};});
+    for(var i=opts.length-1;i>0;i--){var j=Math.floor(r()*(i+1)),t=opts[i];opts[i]=opts[j];opts[j]=t;}
+    return {q:q.q,o:opts.map(function(x){return x.o;}),a:opts.findIndex(function(x){return x.ok;}),e:q.e};});
+}
+var oRender=window.render;
+window.render=function(){oRender();
+  var m=document.querySelector('#quiz .qmeta span');
+  if(m)m.textContent=LANG[curLang]+' · '+modeLabel()+' · Series '+curSeries+' · प्रश्न '+(idx+1)+' / 25';
+};
+window.startSeries=function(n){
+  curSeries=n;started=true;qs=buildPool(n);idx=0;ans=new Array(25).fill(-1);t0=Date.now();
+  back.innerHTML='<a href="#/series/'+curLang+'/'+(mode==='mixed'?'mixed':'ch/'+chapter)+'" class="btn outline-dark">← Series सूची</a> <a href="#/lang/'+curLang+'" class="btn outline-dark">← Mixed / Chapter</a> <a href="#/bhasha" class="btn outline-dark">← भाषा बदलें</a>';
+  render();
+  go('#/test/'+curLang+'/'+(mode==='mixed'?'mixed':'ch'+chapter)+'/'+n);show('test');
+};
+window.finish=function(){
+  clearInterval(timer);var score=0;
+  var rev=qs.map(function(q,i){var ok=ans[i]===q.a;if(ok)score++;
+    return '<div class="rev"><p><strong>प्रश्न '+(i+1)+'.</strong> '+q.q+'</p><p class="'+(ok?'ok':'bad')+'">'+(ok?'✅ सही':'❌ गलत')+' — सही उत्तर: '+q.o[q.a]+(ans[i]>=0&&!ok?' · आपका उत्तर: '+q.o[ans[i]]:'')+'</p>'+(q.e?'<p class="exp">'+q.e+'</p>':'')+'</div>';}).join('');
+  var done=doneMap();done[doneKey(curSeries)]=score;
+  try{localStorage.setItem('more-test-done',JSON.stringify(done));}catch(e){}
+  var pct=Math.round(score/25*100),sec=Math.floor((Date.now()-t0)/1000),next=curSeries<100?curSeries+1:1;
+  quiz.innerHTML='<div class="qbox" style="text-align:center"><div class="score">'+score+' / 25</div><p><strong>'+LANG[curLang]+' · '+modeLabel()+' · Series '+curSeries+' · '+pct+'%</strong> · समय '+fmt(sec)+'</p>'
+  +'<div class="qnav" style="justify-content:center"><button class="btn saffron" onclick="startSeries('+next+')">अगली Series '+next+' →</button>'
+  +'<button class="btn navy" onclick="mtBackSeries()">Series सूची देखें</button></div></div>'+rev;
+  show('test');
+};
+window.pickLangKeep=function(){seriesView();};
 function route(){
   var p=(location.hash||'#/bhasha').replace(/^#\//,'').split('/');
   var v=p[0]||'bhasha';
-  if(v==='test'&&p[1]){
-    if(oStart&&window.cur!==p[1]){started=true;oStart(p[1]);}
-    else if(oSeries&&p[2]&&(+p[2])!==window.curSeries){
-      if(window.curLang!==p[1]&&oPick)oPick(p[1]);
-      started=true;oSeries(+p[2]);
-    }
-    show('test');return;
+  if(v==='lang'&&p[1]&&BANKS[p[1]]){curLang=p[1];setTabs(p[1]);optionsView();show('options');return;}
+  if(v==='series'&&p[1]&&BANKS[p[1]]){
+    curLang=p[1];setTabs(p[1]);
+    if(p[2]==='ch'&&p[3]!==undefined){mode='chapter';chapter=+p[3];}else{mode='mixed';chapter=-1;}
+    seriesView();show('series');return;
   }
-  if(v==='series'&&p[1]&&oPick&&window.curLang!==p[1])oPick(p[1]);
-  if(['bhasha','series','test','faq'].indexOf(v)<0)v='bhasha';
-  if(v==='test'&&!started)v='bhasha';
-  show(v);
+  if(v==='test'&&p[1]&&BANKS[p[1]]){
+    curLang=p[1];setTabs(p[1]);
+    if(p[2]&&p[2].indexOf('ch')===0){mode='chapter';chapter=+p[2].slice(2);}else{mode='mixed';chapter=-1;}
+    window.startSeries(+(p[3]||1));return;
+  }
+  show('bhasha');
 }
 window.addEventListener('hashchange',function(){if(suppress){suppress=false;return;}route();});
 route();
